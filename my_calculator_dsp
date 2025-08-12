@@ -1,0 +1,69 @@
+# Вступительное задание
+# Программа "Калькулятор"
+
+
+def main():
+    print("""
+Добро пожаловать в программу Калькулятор!
+В этой упрощенной версии к вычислению доступны лишь несколько операций c цифрами от 1 до 9.
++ сложение
+- вычитание
+* умножение
+/ деление
+
+
+Для выхода из программы нажмите Enter
+    """)
+    input_number = None
+    allow_operator = {"plus": "+", "minus": "-", "mult":"*", "division": "/"}
+    while input_number != "":
+        input_number = input("Введите выражение для вычисления: ")
+
+        if len(input_number)>3:
+            print("Ошибка! Вероятно, Вы ввели слишком большое количество символов.")
+            continue
+        try:
+            a_str = input_number[0]
+            b_str = input_number[2]
+            operator_str = input_number[1]
+        except:
+            continue
+
+
+        try:
+            a_const = float(a_str)
+            b_const = float(b_str)
+        except:
+            print("throws Exception! // Вы ввели некорректные значения! Пожалуйста, попробуйте еще раз.")
+            continue
+
+
+        if operator_str==allow_operator["plus"]:
+            my_result = a_const + b_const
+            result(my_result)
+
+
+        elif operator_str==allow_operator["minus"]:
+            my_result = a_const - b_const
+            result(my_result)
+
+        elif operator_str==allow_operator["mult"]:
+            my_result = a_const * b_const
+            result(my_result)
+
+        elif operator_str==allow_operator["division"]:
+            try:
+                my_result = a_const // b_const
+            except:
+                print("throws Exception // Вы ввели некорректное число для деления! Пожалуйста, попробуйте еще раз.\n")
+                continue
+            result(my_result)
+        else:
+            print("throws Exception! Не удалось обнаружить подходящее выражение к вычислению.\n")
+        print("Нажмите Enter, чтобы выйти.")
+    print("\nВсего доброго!")
+def result(numb):
+    print(f"Результат вычисления: {numb}\n")
+
+main()
+
